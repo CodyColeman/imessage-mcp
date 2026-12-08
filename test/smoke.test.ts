@@ -357,9 +357,9 @@ describe('intent', () => {
 });
 
 describe('mock iMessage MCP', () => {
-  it('lists all 30 tools with annotations', async () => {
+  it('lists all 31 tools with annotations', async () => {
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 30, tools.map((t) => t.name).join(','));
+    assert.equal(tools.length, 31, tools.map((t) => t.name).join(','));
     const find = tools.find((t) => t.name === 'find')!;
     assert.equal(find.annotations?.readOnlyHint, true);
     const send = tools.find((t) => t.name === 'send_message')!;

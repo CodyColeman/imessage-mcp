@@ -213,6 +213,7 @@ export class LiveStore implements MessageStore {
   attachmentPreview = (id: string, maxDimension: number) => this.files.attachmentPreview(id, maxDimension);
   attachmentText = (id: string) => this.files.attachmentText(id);
   attachmentFile = (id: string) => this.files.attachmentFile(id);
+  saveAttachment = (id: string) => this.files.saveAttachment(id);
   /** Compiles the text extractor at startup, so the first request doesn't wait for it. */
   warmExtractor = () => this.files.warmExtractor();
 

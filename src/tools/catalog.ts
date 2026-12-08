@@ -22,6 +22,7 @@ export const TOOL_CATALOG: readonly (readonly [name: string, tier: Tier])[] = [
   ['get_status', 'read'],
   ['list_attachments', 'read'],
   ['get_attachment', 'read'],
+  ['save_attachment', 'read'],
   ['list_links', 'read'],
   ['send_message', 'send'],
   ['create_draft', 'send'],

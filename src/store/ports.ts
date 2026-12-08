@@ -99,6 +99,8 @@ export interface AttachmentPort {
   attachmentText(attachmentId: string): Promise<string | null>;
   /** Raw bytes for download links, with HEIC converted to JPEG; null when the file can't be served. */
   attachmentFile(attachmentId: string): Promise<{ mime: string; name: string; data: Buffer } | null>;
+  /** Copies the original file to the Mac's save folder; null when it can't be saved. */
+  saveAttachment(attachmentId: string): Promise<{ path: string; bytes: number } | null>;
   listAttachments(filter: AttachmentFilter, opts: { limit: number; offset: number }): ListPage<Attachment>;
 }
 

@@ -20,6 +20,7 @@ import { MAX_FILE_BYTES } from '../relay/protocol.js';
 import type { AttachmentCatalog } from './attachmentCatalog.js';
 import type { LiveContext } from './context.js';
 import { execChild } from './macos.js';
+import { saveCopy } from './saveAttachment.js';
 
 /** Runs a preview tool (sips, qlmanage) with a 20 s limit. */
 async function run(cmd: string, args: string[]) {
@@ -183,6 +184,13 @@ export class AttachmentFiles {
       if (this.textCache.size > 8) this.textCache.delete(this.textCache.keys().next().value!);
     }
     return text;
+  }
+
+  async saveAttachment(id: string): Promise<{ path: string; bytes: number } | null> {
+    const att = this.catalog.get(id);
+    const path = this.catalog.path(id);
+    if (!att || !path || !existsSync(path)) return null;
+    return saveCopy(this.ctx.cfg.attachmentsSaveDir, att.attachmentId, att.name, path);
   }
 
   /** Warm the extractor at startup so the first request doesn't wait for a compile. */

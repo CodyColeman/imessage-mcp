@@ -157,6 +157,9 @@ export class MockStore implements MessageStore {
   async attachmentText(): Promise<null> {
     return null;
   }
+  async saveAttachment(_id: string): Promise<{ path: string; bytes: number } | null> {
+    return null;
+  }
   async attachmentFile(): Promise<null> {
     return null;
   }

@@ -286,6 +286,7 @@ saves in its journal. `mark_read` needs `messages.send` to mark a chat read (tha
 | `get_status` | Who "me" is, the owner's current local time and time zone, which tool tiers are enabled, which scopes this connection was granted, whether sending is on and which tools that switch covers, the send allowlist, whether verification codes are hidden, and health | Read-only |
 | `list_attachments` | Photos, videos, voice memos, PDFs and other files shared in messages, newest first | Read-only |
 | `get_attachment` | Open one attachment | Read-only |
+| `save_attachment` | Save one photo, video, audio file or PDF to a folder on the Mac that runs Messages, in its original format | Saved on the Mac |
 | `list_links` | Links shared in messages, with their preview titles, newest first | Read-only |
 
 ### Send · `send` · `messages.send`
@@ -385,6 +386,7 @@ environment, which wins. Restart the bridge after changing it.
 | `DATA_DIR` | `~/Library/Application Support/imessage-mcp` | Where `sidecar.db` and the socket live. |
 | `CHAT_DB` | `~/Library/Messages/chat.db` | The Messages database. |
 | `ADDRESSBOOK_DIR` | `~/Library/Application Support/AddressBook` | The Contacts databases. |
+| `ATTACHMENT_SAVE_DIR` | `~/Pictures/iMessage` | Where `save_attachment` puts files. |
 | `ATTACHMENT_STAGE_DIR` | `~/Library/Messages/Attachments/imessage-mcp` | Where outgoing files are staged for Messages. |
 | `IMESSAGE_SOCKET` | `$DATA_DIR/bridge.sock` | The local socket for the CLI. The older name `LOCAL_SOCKET` still works, with a warning in the log. |
 | `BRIDGE_ENV_FILE` | `~/.config/imessage-mcp/bridge.env` | Environment only: which config file to load. |

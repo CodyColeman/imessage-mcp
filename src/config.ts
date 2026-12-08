@@ -281,6 +281,8 @@ export interface BridgeConfig {
   chatDbPath: string;
   addressBookDir: string;
   attachmentsStageDir: string;
+  /** Where save_attachment puts files. */
+  attachmentsSaveDir: string;
   /** chat_ids, phone numbers, emails or names the agent must never see. */
   hide: string[];
   /** imsg: reactions, edit, unsend, read, typing, replies, effects and groups through imsg's helper inside Messages. */
@@ -309,6 +311,7 @@ export function loadBridgeConfig(env: Env = process.env): BridgeConfig {
     chatDbPath: env.CHAT_DB ?? join(home, 'Library', 'Messages', 'chat.db'),
     addressBookDir: env.ADDRESSBOOK_DIR ?? join(home, 'Library', 'Application Support', 'AddressBook'),
     attachmentsStageDir: env.ATTACHMENT_STAGE_DIR ?? join(home, 'Library', 'Messages', 'Attachments', 'imessage-mcp'),
+    attachmentsSaveDir: env.ATTACHMENT_SAVE_DIR ?? join(home, 'Pictures', 'iMessage'),
     hide: list(env.HIDE),
     privateApi,
     imsgPath: env.IMSG_PATH ?? 'imsg',
